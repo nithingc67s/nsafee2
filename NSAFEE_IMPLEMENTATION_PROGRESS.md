@@ -1,0 +1,9 @@
+# NSAFEE Implementation Progress & Verification Log
+
+| Phase | Scope | Status | Verification Evidence |
+|---|---|---|---|
+| Audit | Full source-code inspection across backend, frontend, models, routes, middleware, and runtimes | COMPLETE | `NSAFEE_COMPLETE_AUDIT.md` |
+| Phase 1 — Security & Correctness | Replaced in-process `node:vm` with bounded `codeExecutionQueue.js` + isolated out-of-process `codeExecutionWorker.js` (`node`, `python3`, `gcc`, `g++`, `prlimit`, stripped env, process-group `SIGKILL`, `CODE_JUDGE_URL` adapter); fixed Coding Arena, Proctoring, and Evaluation IDORs; hardened CSRF origin validation; added brute-force account lockout (`423`) & hashed single-use password reset; added strict upload `fileFilter`; fixed `n.isRead` unread badge bug | COMPLETE | 20/20 Vitest unit & security PoC tests PASS |
+| Phase 2 — Complete Coding Arena | Added `DRAFT`/`PUBLISHED`/`ARCHIVED` lifecycle, edit/duplicate/archive, weighted test cases & `PARTIAL_ACCEPTED`, bookmarks, daily challenge, editorial unlock, `CodingContest`, scoped Leaderboard, personal Coding Analytics & streak, dynamic `/api/coding/runtimes` selector, Monaco autosave & `Ctrl+Enter`/`Ctrl+Shift+Enter` shortcuts | COMPLETE | API integration + Playwright Chromium E2E PASS |
+| Phase 3 — Core Platform Completion | Added real-time WebSocket notification push (`sendToUser`), bulk student enrollment (`POST /api/academics/enrollments/bulk`), CSV user import & CSV-injection-safe export (`POST /api/users/import-csv`, `GET /api/users/export-csv`), offline-resilient `localStorage` exam answer queue with automatic reconnect sync in `ExamTakePage.jsx`, and LoginPage password reset workflow | COMPLETE | Build + Lint + Vitest + Playwright E2E PASS |
+| Phase 4 — Production Readiness | Added multi-stage non-root `Dockerfile`, hardened `docker-compose.yml`, `.github/workflows/ci.yml`, and `PRODUCTION_DEPLOYMENT_GUIDE.md` | COMPLETE | Verified pure JS (0 `.ts`/`.tsx`) |

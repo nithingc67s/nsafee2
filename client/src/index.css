@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  /* ==========================================================================
+     NSAFEE Clean Colourful Light Enterprise SaaS Design System
+     ========================================================================== */
+
+  /* Brand & Primary Palette */
+  --nexus-primary: #4F46E5;
+  --nexus-primary-hover: #4338CA;
+  --nexus-primary-active: #3730A3;
+  --nexus-primary-soft: #EEF2FF;
+  --nexus-primary-border: #C7D2FE;
+
+  /* Primary Blue Accent */
+  --nexus-blue: #3B82F6;
+  --nexus-blue-hover: #2563EB;
+  --nexus-blue-soft: #EFF6FF;
+  --nexus-blue-border: #BFDBFE;
+  --nexus-blue-text: #1D4ED8;
+
+  /* Selective AI Violet Accent (AI Question Generator & RAG Assistant) */
+  --nexus-ai-violet: #8B5CF6;
+  --nexus-ai-violet-hover: #7C3AED;
+  --nexus-ai-violet-soft: #F5F3FF;
+  --nexus-ai-violet-border: #DDD6FE;
+  --nexus-ai-violet-text: #6D28D9;
+  --nexus-accent-violet: #8B5CF6;
+
+  /* Sky-Blue Accent (AI & Live Video Viva) */
+  --nexus-sky: #0284C7;
+  --nexus-sky-bright: #0EA5E9;
+  --nexus-sky-soft: #F0F9FF;
+  --nexus-sky-border: #BAE6FD;
+
+  /* Teal Secondary Accent (Completion, Growth & Positive Health) */
+  --nexus-teal: #0D9488;
+  --nexus-teal-hover: #0F766E;
+  --nexus-teal-soft: #F0FDFA;
+  --nexus-teal-border: #99F6E4;
+  --nexus-teal-text: #0F766E;
+
+  /* Backward-compatible Cyan alias mapped to Teal/Sky harmony */
+  --nexus-cyan: #0D9488;
+  --nexus-cyan-bright: #0EA5E9;
+  --nexus-cyan-soft: #F0FDFA;
+  --nexus-cyan-border: #99F6E4;
+
+  /* Coral Alert Accent (Critical Integrity / Danger Indicators) */
+  --nexus-coral: #F97373;
+  --nexus-coral-strong: #DC2626;
+  --nexus-coral-soft: #FEF2F2;
+  --nexus-coral-border: #FECACA;
+
+  /* Amber Warning Accent (Behavioral Warnings / Pending Attention) */
+  --nexus-amber: #F59E0B;
+  --nexus-amber-strong: #B45309;
+  --nexus-amber-soft: #FFFBEB;
+  --nexus-amber-border: #FDE68A;
+
+  /* Neutral Clean Light Workspace Surfaces */
+  --nexus-bg: #F8FAFC;
+  --nexus-surface: #FFFFFF;
+  --nexus-surface-2: #F1F5F9;
+  --nexus-surface-subtle: #F1F5F9;
+  --nexus-surface-muted: #E2E8F0;
+  --nexus-card: #FFFFFF;
+  --nexus-card-hover: #F8FAFC;
+  --nexus-border: #E2E8F0;
+  --nexus-border-strong: #CBD5E1;
+  --nexus-divider: #E2E8F0;
+
+  /* Typography Ink Hierarchy */
+  --nexus-text: #172033;
+  --nexus-text-strong: #1E293B;
+  --nexus-text-secondary: #64748B;
+  --nexus-text-muted: #64748B;
+
+  /* Sidebar & Navigation Shell Tokens (Clean Light Collapsible Rail) */
+  --nexus-sidebar-bg: #F1F5F9;
+  --nexus-sidebar: #F1F5F9;
+  --nexus-sidebar-surface: #FFFFFF;
+  --nexus-sidebar-active: #EEF2FF;
+  --nexus-sidebar-border: #E2E8F0;
+  --nexus-sidebar-light: #F1F5F9;
+  --nexus-sidebar-light-active: #EEF2FF;
+
+  /* Clean Light Proctoring Monitor Tokens (Video frames remain crisp dark) */
+  --nexus-proctor-bg: #F8FAFC;
+  --nexus-proctor-surface: #FFFFFF;
+  --nexus-proctor-elevated: #F1F5F9;
+  --nexus-proctor-border: #E2E8F0;
+  --nexus-proctor-text: #172033;
+  --nexus-proctor-muted: #64748B;
+  --nexus-video-stage: #0B1120;
+
+  /* Semantic Status Palette (WCAG AA compliant) */
+  --nexus-success: #0F766E;
+  --nexus-success-bright: #0D9488;
+  --nexus-success-soft: #F0FDFA;
+  --nexus-success-border: #99F6E4;
+
+  --nexus-warning: #B45309;
+  --nexus-warning-bright: #F59E0B;
+  --nexus-warning-soft: #FFFBEB;
+  --nexus-warning-border: #FDE68A;
+
+  --nexus-danger: #DC2626;
+  --nexus-danger-bright: #F97373;
+  --nexus-danger-soft: #FEF2F2;
+  --nexus-danger-border: #FECACA;
+
+  --nexus-info: #1D4ED8;
+  --nexus-info-soft: #EFF6FF;
+  --nexus-info-border: #BFDBFE;
+
+  /* Harmonized Data Visualization / Recharts Palette */
+  --nexus-chart-1: #4F46E5;
+  --nexus-chart-2: #3B82F6;
+  --nexus-chart-3: #0D9488;
+  --nexus-chart-4: #F59E0B;
+  --nexus-chart-5: #8B5CF6;
+  --nexus-chart-6: #F97373;
+  --nexus-chart-grid: #E2E8F0;
+  --nexus-chart-axis: #64748B;
+
+  /* Layout Geometry */
+  --nexus-sidebar-width: 256px;
+  --nexus-sidebar-collapsed: 72px;
+  --nexus-topbar-height: 64px;
+  --nexus-content-max: 1440px;
+
+  /* Radii Scale */
+  --nexus-radius-sm: 8px;
+  --nexus-radius-md: 12px;
+  --nexus-radius-lg: 16px;
+  --nexus-radius-xl: 20px;
+
+  /* Single-Elevation Shadow Scale */
+  --nexus-shadow-xs: 0 1px 2px rgba(23, 32, 51, 0.04);
+  --nexus-shadow-sm: 0 1px 3px rgba(23, 32, 51, 0.06), 0 1px 2px rgba(23, 32, 51, 0.04);
+  --nexus-shadow-md: 0 8px 24px -4px rgba(23, 32, 51, 0.08), 0 2px 6px -1px rgba(23, 32, 51, 0.04);
+  --nexus-shadow-lg: 0 16px 36px -8px rgba(23, 32, 51, 0.14), 0 4px 12px -2px rgba(23, 32, 51, 0.06);
+  --nexus-shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.18);
+
+  /* Motion Timing */
+  --nexus-duration-fast: 140ms;
+  --nexus-duration-base: 180ms;
+  --nexus-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-nexus-primary: var(--nexus-primary);
+  --color-nexus-primary-hover: var(--nexus-primary-hover);
+  --color-nexus-blue: var(--nexus-blue);
+  --color-nexus-violet: var(--nexus-ai-violet);
+  --color-nexus-teal: var(--nexus-teal);
+  --color-nexus-coral: var(--nexus-coral);
+  --color-nexus-amber: var(--nexus-amber);
+  --color-nexus-canvas: var(--nexus-bg);
+  --color-nexus-card: var(--nexus-card);
+  --color-nexus-sidebar: var(--nexus-sidebar-bg);
+  --color-nexus-border: var(--nexus-border);
+  --color-nexus-ink: var(--nexus-text);
+  --color-nexus-muted: var(--nexus-text-secondary);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--nexus-bg);
+  color: var(--nexus-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Typography Scale Helpers
+   ========================================================================== */
+
+.nexus-page-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--nexus-text);
+}
+
+@media (min-width: 640px) {
+  .nexus-page-title {
+    font-size: 1.75rem;
+  }
+}
+
+.nexus-section-heading {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--nexus-text);
+}
+
+.nexus-card-heading {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--nexus-text);
+}
+
+.nexus-kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--nexus-text);
+}
+
+.nexus-secondary {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--nexus-text-secondary);
+}
+
+.nexus-caption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--nexus-text-muted);
+}
+
+.nexus-label {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--nexus-text-strong);
+}
+
+/* ==========================================================================
+   Surface & Selective AI Identity Primitives
+   ========================================================================== */
+
+.nexus-surface-card {
+  background-color: var(--nexus-card);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-lg);
+  box-shadow: var(--nexus-shadow-xs);
+}
+
+.nexus-surface-proctor {
+  background-color: var(--nexus-proctor-surface);
+  border: 1px solid var(--nexus-proctor-border);
+  border-radius: var(--nexus-radius-lg);
+  color: var(--nexus-proctor-text);
+  box-shadow: var(--nexus-shadow-xs);
+}
+
+/* Violet AI surface — AI Question Generator & RAG Assistant */
+.nexus-ai-border,
+.nexus-ai-violet {
+  border-color: var(--nexus-ai-violet-border);
+  background-image: linear-gradient(135deg, rgba(139, 92, 246, 0.045) 0%, rgba(255, 255, 255, 0.98) 55%);
+}
+
+.nexus-ai-bar,
+.nexus-ai-bar-violet {
+  background-image: linear-gradient(90deg, var(--nexus-ai-violet) 0%, var(--nexus-primary) 100%);
+}
+
+/* Blue-Violet AI surface — AI Question Paper Generator */
+.nexus-ai-blue-violet {
+  border-color: var(--nexus-primary-border);
+  background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.045) 0%, rgba(139, 92, 246, 0.04) 100%);
+}
+
+.nexus-ai-bar-paper {
+  background-image: linear-gradient(90deg, var(--nexus-blue) 0%, var(--nexus-ai-violet) 100%);
+}
+
+/* Sky-Blue AI surface — AI & Live Video Viva */
+.nexus-ai-sky {
+  border-color: var(--nexus-sky-border);
+  background-image: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(59, 130, 246, 0.035) 100%);
+}
+
+.nexus-ai-bar-sky {
+  background-image: linear-gradient(90deg, var(--nexus-sky-bright) 0%, var(--nexus-blue) 100%);
+}
+
+/* Proctoring Severity Surfaces — Coral & Amber */
+.nexus-proctor-alert-coral {
+  background-color: var(--nexus-coral-soft);
+  border-color: var(--nexus-coral-border);
+  color: var(--nexus-coral-strong);
+}
+
+.nexus-proctor-alert-amber {
+  background-color: var(--nexus-amber-soft);
+  border-color: var(--nexus-amber-border);
+  color: var(--nexus-amber-strong);
+}
+
+/* Subtle Primary Brand Gradient for Hero Banners & Key Action Anchors */
+.nexus-brand-gradient {
+  background-image: linear-gradient(135deg, var(--nexus-primary) 0%, var(--nexus-blue) 100%);
+}
+
+/* ==========================================================================
+   Accessibility & Motion Discipline
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--nexus-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

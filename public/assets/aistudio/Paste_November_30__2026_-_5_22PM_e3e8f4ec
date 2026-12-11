@@ -1,0 +1,1689 @@
+# NSAFEE — UNIFIED ASSESSMENT, SECURE EXAMINATION, AI PROCTORING & CODING ARENA
+## MASTER FEATURE SPECIFICATION
+
+You are developing NSAFEE, a modern institutional examination, assessment, academic management and AI-assisted integrity platform.
+
+NSAFEE is being built from scratch using the MERN stack with JavaScript only.
+
+The platform must eventually support a complete examination lifecycle:
+
+**Faculty creates an assessment → adds MCQs and coding tasks → configures marks and exam policies → deploys the assessment → students take the examination in a secure environment → AI proctoring monitors configured integrity signals → coding submissions execute inside an isolated sandbox → answers and submissions are evaluated → risk indicators are analyzed → faculty reviews results and integrity events.**
+
+This specification combines the following major features:
+
+1. Unified Faculty Assessment Designer
+2. Quiz Engine
+3. Coding Engine
+4. Judge0 integration
+5. Secure examination environment
+6. Fullscreen and examination restriction monitoring
+7. AI Camera Proctoring
+8. Malpractice Risk Assessment Engine
+9. Unified Student Examination Interface
+10. Faculty Monitoring and Review
+11. Assessment evaluation and scoring
+
+---
+
+# 1. IMPORTANT IMPLEMENTATION RULE
+
+These features belong to the later NSAFEE development phases.
+
+Do not implement all of these modules during Phase 1 authentication.
+
+Maintain the current phase roadmap.
+
+Implement these features only when their designated phases are approved.
+
+Before implementation:
+
+1. Audit the existing repository.
+2. Understand the architecture.
+3. Review existing modules.
+4. Reuse existing components and infrastructure.
+5. Create a detailed implementation plan.
+6. Implement in manageable subphases.
+7. Test each subphase.
+8. Fix issues before proceeding.
+
+Never rewrite working modules unnecessarily.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+## Frontend
+
+- React
+- Vite
+- JavaScript
+- JSX
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React
+- Monaco Editor for programming
+
+## Backend
+
+- Node.js
+- Express
+- JavaScript
+- MongoDB
+- Mongoose
+
+## Code execution
+
+- Judge0 CE
+- Isolated execution infrastructure
+- REST API integration
+
+## Realtime capabilities
+
+Where necessary:
+
+- Socket.IO or an appropriate WebSocket implementation
+- Realtime monitoring
+- Execution status
+- Assessment status
+- Proctoring events
+
+## Strict rules
+
+- JavaScript only.
+- No TypeScript.
+- No `.ts` or `.tsx`.
+- No fake backend.
+- No mock execution pretending to compile code.
+- No simulated malpractice detection pretending to be AI.
+- No student code executed inside Express.
+- No hidden test cases exposed to frontend.
+- No frontend-only authorization.
+- No credentials exposed in frontend.
+- No fake buttons.
+- All functionality must be backed by real APIs, database persistence and actual integrations.
+
+---
+
+# 3. OVERALL NSAFEE EXAMINATION ARCHITECTURE
+
+Implement the system as separate modules with clear boundaries.
+
+```text
+                    NSAFEE PLATFORM
+                           │
+             ┌─────────────┴─────────────┐
+             │                           │
+         FACULTY                     STUDENT
+             │                           │
+             ▼                           ▼
+    ASSESSMENT DESIGNER           EXAM INTERFACE
+             │                           │
+       ┌─────┴──────┐             ┌──────┴────────┐
+       │            │             │               │
+   QUIZ ENGINE   CODE ENGINE   QUIZ ANSWERS   CODE SUBMISSIONS
+       │            │             │               │
+       │            ▼             │               ▼
+       │        JUDGE0 API        │        SANDBOX EXECUTION
+       │            │             │               │
+       └────────────┴─────────────┴───────────────┘
+                           │
+                           ▼
+                 EXAMINATION ENGINE
+                           │
+          ┌────────────────┼─────────────────┐
+          │                │                 │
+          ▼                ▼                 ▼
+     EXAM SECURITY    AI PROCTORING    ANSWER AUTOSAVE
+          │                │                 │
+          ▼                ▼                 ▼
+     SECURE BROWSER    EVENT ENGINE     SUBMISSIONS
+          │                │                 │
+          └────────────────┼─────────────────┘
+                           │
+                           ▼
+                  RISK ASSESSMENT ENGINE
+                           │
+                           ▼
+                  FACULTY REVIEW SYSTEM
+                           │
+                           ▼
+                 EVALUATION & RESULTS
+```
+
+Each module must be independently maintainable and securely integrated.
+
+---
+
+# PART A — FACULTY ASSESSMENT DESIGNER
+
+# 4. UNIFIED ASSESSMENT DESIGNER
+
+Create a dedicated Faculty Assessment Designer.
+
+Faculty must be able to create one examination containing multiple task types.
+
+The assessment can include:
+
+- Single-answer MCQs
+- Multiple-answer MCQs
+- True/False
+- Short-answer questions
+- Descriptive questions
+- Coding problems
+- Sections containing different tasks
+
+The entire assessment must be managed through one unified interface.
+
+---
+
+# 5. DESIGN REFERENCE
+
+Use the supplied Assessment Designer screenshot as the visual reference.
+
+The design should have:
+
+- Dark navy background
+- Indigo/purple accent
+- Professional typography
+- Clear section headings
+- Assessment configuration
+- Engine selection
+- Task stack
+- Add-task action
+- Task configuration
+- Total marks
+- Save Draft
+- Preview
+- Deploy Assessment
+
+Maintain the NSAFEE design system.
+
+Improve the reference design where necessary.
+
+Do not reproduce its overflow, clipping, accessibility or responsiveness problems.
+
+The interface must work properly on:
+
+- Desktop
+- Laptop
+- Tablet
+
+---
+
+# 6. ASSESSMENT CONFIGURATION
+
+Faculty must configure:
+
+- Assessment title
+- Assessment description
+- Course
+- Subject
+- Department
+- Academic year
+- Semester
+- Batch
+- Section
+- Assigned students where applicable
+- Assessment type
+- Start date
+- Start time
+- End date
+- Duration
+- Total marks
+- Instructions
+- Attempts allowed
+- Submission policy
+- Question randomization
+- Option randomization
+- Negative marking
+- Proctoring policy
+- Secure browser requirement
+- Coding language restrictions
+- Late submission policy
+
+Validate all configuration on both frontend and backend.
+
+---
+
+# 7. ENGINE SELECTION
+
+Provide engine selection cards.
+
+## Quiz Engine
+
+Used for:
+
+- MCQ
+- Multiple-select
+- True/False
+- Short-answer
+- Descriptive
+
+## Code Engine
+
+Used for:
+
+- Programming problems
+- Lab examinations
+- Coding assessments
+- Automated test-case evaluation
+
+Faculty must be able to add tasks from both engines to the same examination.
+
+Do not treat Quiz and Code assessments as completely separate products.
+
+---
+
+# 8. TASK STACK
+
+Implement a unified task stack.
+
+Faculty can add:
+
+- MCQ
+- Multiple-select
+- True/False
+- Short-answer
+- Descriptive
+- Coding problem
+- Section
+
+Each task must have:
+
+- Unique identifier
+- Task type
+- Title
+- Marks
+- Position
+- Configuration
+- Required/optional status
+- Section assignment
+
+Faculty must be able to:
+
+- Add task
+- Edit task
+- Delete task
+- Duplicate task
+- Reorder tasks
+- Drag and drop tasks
+- Move tasks between sections
+- Preview task
+- Configure marks
+
+Persist task ordering in the backend.
+
+---
+
+# PART B — QUIZ ENGINE
+
+# 9. MCQ ENGINE
+
+Implement a complete question editor.
+
+## Single-answer MCQ
+
+Fields:
+
+- Question
+- Options
+- Correct option
+- Marks
+- Negative marks
+- Explanation
+- Difficulty
+- Topic
+- Optional image
+- Optional code snippet
+
+## Multiple-answer MCQ
+
+Fields:
+
+- Question
+- Options
+- Multiple correct answers
+- Scoring policy
+- Partial scoring
+- Marks
+- Negative marks
+- Explanation
+
+## True/False
+
+Fields:
+
+- Question
+- Correct answer
+- Marks
+- Explanation
+
+## Short answer
+
+Fields:
+
+- Question
+- Expected answer
+- Evaluation configuration
+- Marks
+
+## Descriptive question
+
+Fields:
+
+- Question
+- Rich text
+- Image support
+- Code snippets
+- Marks
+- Evaluation rubric
+- Faculty review requirements
+
+---
+
+# 10. QUIZ ENGINE FEATURES
+
+Implement:
+
+- Rich text editor
+- Images
+- Code formatting
+- Option reordering
+- Randomized option order
+- Question randomization
+- Difficulty
+- Topics
+- Marks
+- Negative marking
+- Explanation
+- Preview
+- Validation
+
+Do not expose correct answers to students before the authorized result-release stage.
+
+---
+
+# PART C — CODING ENGINE
+
+# 11. CODING ASSESSMENT ENGINE
+
+Integrate coding problems directly into the Assessment Designer task stack.
+
+The Coding Engine must support:
+
+- Problem statement
+- Constraints
+- Input format
+- Output format
+- Examples
+- Test cases
+- Programming languages
+- Time limit
+- Memory limit
+- Submission limit
+- Marks
+- Partial scoring
+
+---
+
+# 12. CODING PROBLEM CONFIGURATION
+
+Faculty must be able to configure:
+
+## Problem details
+
+- Title
+- Description
+- Problem statement
+- Input format
+- Output format
+- Constraints
+- Examples
+- Images where required
+
+## Languages
+
+Support languages that exist in the actual execution service.
+
+Possible languages:
+
+- C
+- C++
+- Java
+- Python
+- JavaScript
+- Other languages supported by the configured Judge0 instance
+
+Do not display unsupported languages.
+
+## Execution settings
+
+- Time limit
+- Memory limit
+- Source-code size limit
+- Submission limit
+- Allowed languages
+- Execution configuration
+
+---
+
+# 13. CODING TEST CASES
+
+Faculty can configure:
+
+## Public test cases
+
+Used for examples and student testing.
+
+## Hidden test cases
+
+Used for official assessment evaluation.
+
+Each test case must support:
+
+- Input
+- Expected output
+- Marks/weight
+- Visibility
+- Validation
+- Optional metadata
+
+Hidden test cases must remain on the backend.
+
+Never expose hidden test cases in API responses.
+
+Never send hidden test inputs or expected outputs to student browsers.
+
+---
+
+# 14. CODING SCORING
+
+Implement backend scoring.
+
+Support:
+
+- Full marks
+- Partial marks
+- Zero marks
+- Accepted
+- Wrong Answer
+- Compilation Error
+- Runtime Error
+- Time Limit Exceeded
+- Memory Limit Exceeded
+
+Example:
+
+| Test case | Marks |
+|---|---:|
+| Sample 1 | 10 |
+| Sample 2 | 10 |
+| Hidden 1 | 20 |
+| Hidden 2 | 20 |
+| Hidden 3 | 40 |
+| Total | 100 |
+
+Scoring must be calculated server-side.
+
+Faculty may configure test-case weights.
+
+Do not trust marks sent by the frontend.
+
+---
+
+# PART D — JUDGE0 INTEGRATION
+
+# 15. JUDGE0 ARCHITECTURE
+
+Use Judge0 CE as the preferred open-source sandboxed code-execution engine.
+
+Judge0 provides code execution through a REST API and must be integrated through the NSAFEE backend.
+
+Architecture:
+
+```text
+React Frontend
+      │
+      ▼
+NSAFEE Backend
+      │
+      ├── Authentication
+      ├── Authorization
+      ├── Exam Validation
+      ├── Language Validation
+      ├── Submission Validation
+      ├── Rate Limiting
+      ├── Submission Limits
+      ├── Test Case Management
+      └── Scoring
+              │
+              ▼
+        Execution Service
+              │
+              ▼
+            Judge0
+              │
+              ▼
+      Isolated Sandbox
+              │
+              ▼
+       Execution Result
+              │
+              ▼
+      NSAFEE Result Engine
+```
+
+---
+
+# 16. JUDGE0 SECURITY
+
+Requirements:
+
+- Judge0 credentials remain backend-only.
+- Frontend must not directly access privileged Judge0 infrastructure.
+- Student code must never run inside Express.
+- Student code must never run directly on the NSAFEE application server.
+- Use isolated execution infrastructure.
+- Enforce time limits.
+- Enforce memory limits.
+- Enforce output limits.
+- Enforce source-code limits.
+- Enforce rate limits.
+- Enforce submission limits.
+- Validate programming language.
+- Validate assessment authorization.
+- Prevent unauthorized code execution.
+- Protect hidden test cases.
+- Store execution records.
+- Implement execution timeouts.
+- Handle execution service outages.
+
+Create an execution-provider abstraction to allow replacement of Judge0 in the future.
+
+---
+
+# 17. RUN VS SUBMIT
+
+These must be separate actions.
+
+## RUN
+
+- Execute code against sample/custom input.
+- Show output.
+- Show compilation errors.
+- Show runtime errors.
+- Show execution time.
+- Show memory usage where available.
+- Do not calculate official marks.
+- Do not consume an official submission attempt unless configured.
+
+## SUBMIT
+
+- Validate exam session.
+- Validate assessment authorization.
+- Validate language.
+- Validate source code.
+- Validate submission limit.
+- Execute against official test cases.
+- Evaluate hidden test cases.
+- Calculate marks.
+- Save submission.
+- Record submission time.
+- Return results according to assessment policy.
+
+---
+
+# PART E — SECURE EXAMINATION ENVIRONMENT
+
+# 18. EXAM SECURITY REQUIREMENTS
+
+The examination environment must support configurable security policies.
+
+Possible restrictions:
+
+- Fullscreen
+- Fullscreen exit detection
+- Tab switching monitoring
+- Window focus monitoring
+- Browser visibility monitoring
+- Secure browser requirement
+- Kiosk/lockdown mode
+- Application-switching restrictions
+- Keyboard shortcut restrictions
+- Copy/paste restrictions
+- Right-click restrictions
+- Printing restrictions
+- Navigation restrictions
+- Unauthorized exit detection
+
+Policies must be configured per assessment.
+
+---
+
+# 19. FULLSCREEN
+
+Implement:
+
+- Fullscreen entry
+- Fullscreen status
+- Fullscreen exit detection
+- Warning behavior
+- Event recording
+- Configurable policy
+- Recovery behavior
+
+Do not claim JavaScript fullscreen guarantees complete system lockdown.
+
+---
+
+# 20. WINDOW AND TAB SWITCHING
+
+Monitor:
+
+- Browser visibility changes
+- Tab focus loss
+- Window focus changes
+- Exam window visibility
+- Repeated focus changes
+- Fullscreen exit
+
+Record events with timestamps.
+
+Implement:
+
+- Event deduplication
+- Cooldowns
+- Policy-based severity
+- Event history
+
+Do not treat a single focus event as definitive proof of malpractice.
+
+---
+
+# 21. SECURE EXAM BROWSER
+
+Design integration with Safe Exam Browser (SEB) or an appropriate secure examination browser/kiosk environment.
+
+Where supported, secure-browser integration may provide:
+
+- Application switching restrictions
+- Keyboard shortcut restrictions
+- Restricted browser navigation
+- Restricted access to external applications
+- Printing restrictions
+- Clipboard restrictions
+- Configurable browser lockdown
+
+The platform must distinguish:
+
+1. Browser-level monitoring
+2. Secure-browser enforced restrictions
+3. Detected behavioral events
+
+Do not claim that a standard browser can block all OS-level application switching.
+
+Create a secure-browser compatibility architecture.
+
+Support:
+
+- Exam configuration
+- Secure browser requirement
+- Browser validation
+- Configuration compatibility
+- Student instructions
+- Pre-exam verification
+- Secure exam launch
+- Exam exit handling
+
+---
+
+# 22. KEYBOARD RESTRICTIONS
+
+Provide configurable examination policies.
+
+Potential restrictions:
+
+- Copy
+- Paste
+- Cut
+- Context menu
+- Print
+- Selected keyboard shortcuts
+
+Implement restrictions where the environment supports them.
+
+Use secure-browser enforcement where appropriate.
+
+Do not rely exclusively on JavaScript keyboard event handling.
+
+---
+
+# PART F — AI CAMERA PROCTORING
+
+# 23. CAMERA PROCTORING
+
+Implement AI-assisted camera proctoring.
+
+Only activate when the assessment policy requires it.
+
+Support:
+
+- Camera permission
+- Camera device validation
+- Pre-exam camera test
+- Camera preview
+- Camera connection status
+- Face detection
+- Face absence detection
+- Multiple-face detection
+- Face position
+- Identity verification where enabled
+- Camera disconnect detection
+- Camera recovery
+- Monitoring status
+
+Provide a transparent student interface.
+
+Do not implement covert camera access.
+
+---
+
+# 24. PROCTORING EVENTS
+
+Possible events:
+
+- Face absent
+- Multiple faces
+- Face outside expected area
+- Camera disconnected
+- Camera permission revoked
+- Fullscreen exit
+- Tab visibility change
+- Focus loss
+- Secure browser violation
+- Unauthorized copy/paste
+- Network interruption
+- Identity mismatch where enabled
+
+Each event should contain:
+
+- Event ID
+- Student ID
+- Assessment ID
+- Session ID
+- Event type
+- Timestamp
+- Duration
+- Severity
+- Confidence
+- Explanation
+- Policy version
+- Evidence metadata
+
+---
+
+# 25. PRIVACY
+
+Requirements:
+
+- Explicit notice
+- Consent where required
+- Transparent monitoring
+- Assessment-specific policy
+- Camera activation only when required
+- No covert monitoring
+- No unrelated browser-history collection
+- Data minimization
+- Retention policy
+- Access controls
+- Audit trail
+- Secure evidence storage
+
+Optional microphone monitoring must require separate policy and consent where applicable.
+
+Do not collect unnecessary continuous video when event-based evidence is sufficient.
+
+---
+
+# PART G — MALPRACTICE RISK ASSESSMENT ENGINE
+
+# 26. RISK ENGINE
+
+Create an explainable configurable risk-assessment system.
+
+The risk engine must combine multiple integrity indicators.
+
+It must not automatically declare malpractice.
+
+The risk score is a decision-support indicator for faculty.
+
+---
+
+# 27. RISK SIGNALS
+
+Possible signals:
+
+- Face absence
+- Multiple faces
+- Camera disconnect
+- Fullscreen exit
+- Tab visibility changes
+- Repeated focus loss
+- Secure-browser violations
+- Unauthorized copy/paste
+- Identity mismatch
+- Repeated suspicious events
+- Event duration
+- Event confidence
+- Event frequency
+- Pattern correlation
+
+Each signal must have configurable properties.
+
+---
+
+# 28. RISK SCORING
+
+Implement configurable:
+
+- Weights
+- Severity
+- Confidence
+- Duration
+- Cooldowns
+- Event deduplication
+- Time windows
+- Thresholds
+- Risk categories
+
+Example categories:
+
+LOW
+MEDIUM
+HIGH
+CRITICAL
+
+Example thresholds may be configured as:
+
+0–29 = LOW
+30–59 = MEDIUM
+60–79 = HIGH
+80–100 = CRITICAL
+
+These are examples only.
+
+Do not hardcode these thresholds as universal values.
+
+---
+
+# 29. RISK EXPLANATION
+
+Faculty must be able to understand why a risk score was generated.
+
+Display:
+
+- Risk score
+- Risk category
+- Contributing events
+- Event timeline
+- Event severity
+- Event confidence
+- Duration
+- Explanation
+- Policy configuration
+- Review status
+
+Never display only a mysterious AI score.
+
+---
+
+# 30. RISK ENGINE SAFETY
+
+The system must:
+
+- Avoid duplicate event inflation
+- Avoid treating camera/network failures as automatic malpractice
+- Support human review
+- Preserve evidence metadata
+- Record faculty decisions
+- Maintain audit history
+- Support review workflows
+- Support correction of false positives
+
+Do not automatically fail or punish students based only on AI predictions.
+
+The final integrity decision must follow institutional policy and authorized human review.
+
+---
+
+# PART H — UNIFIED STUDENT EXAMINATION
+
+# 31. STUDENT EXAM EXPERIENCE
+
+Students must take one unified examination.
+
+The examination may contain:
+
+- MCQ
+- Multiple-select
+- True/False
+- Short answer
+- Descriptive
+- Coding tasks
+
+Do not create disconnected exam websites for each engine.
+
+---
+
+# 32. STUDENT INTERFACE
+
+Provide:
+
+- Assessment instructions
+- Secure-browser verification
+- Proctoring permission/notice
+- Camera test where required
+- Exam timer
+- Question navigation
+- Section navigation
+- Answer status
+- Mark for review
+- Answer autosave
+- Network status
+- Fullscreen status
+- Proctoring status
+- Coding editor
+- Language selector
+- Run
+- Submit
+- Compilation output
+- Test-case result
+- Final submit
+
+---
+
+# 33. QUESTION NAVIGATION
+
+Display:
+
+- Answered
+- Unanswered
+- Marked for review
+- Current question
+
+Support:
+
+- Navigate between questions
+- Navigate between sections
+- Review answers
+- Save answer
+- Autosave
+- Submission confirmation
+
+Use a server-authoritative timer.
+
+Do not rely only on the student's browser clock.
+
+---
+
+# 34. CODING EXAM EXPERIENCE
+
+Coding problems must provide:
+
+- Problem statement
+- Constraints
+- Input/output format
+- Examples
+- Monaco Editor
+- Language selection
+- Custom input
+- Run
+- Submit
+- Compilation result
+- Runtime result
+- Test-case result
+- Execution time
+- Memory usage where available
+- Submission history
+
+Do not reveal hidden test cases.
+
+---
+
+# 35. AUTOSAVE AND RECOVERY
+
+Implement:
+
+- Answer autosave
+- Code autosave
+- Server persistence
+- Network interruption handling
+- Connection recovery
+- Duplicate submission protection
+- Session recovery
+- Timer recovery
+- Browser refresh handling
+- Exam re-entry policy
+
+The backend must remain authoritative.
+
+Prevent answer loss.
+
+---
+
+# 36. FINAL SUBMISSION
+
+Implement:
+
+- Submit confirmation
+- Submission validation
+- Final answer persistence
+- Coding submission processing
+- Duplicate submission protection
+- Exam status transition
+- Submission timestamp
+- Time-expiration handling
+
+After final submission, prevent unauthorized modification.
+
+---
+
+# PART I — FACULTY MONITORING AND REVIEW
+
+# 37. FACULTY MONITORING DASHBOARD
+
+Faculty must be able to monitor authorized examinations.
+
+Display:
+
+- Active students
+- Submitted students
+- Remaining time
+- Connection status
+- Camera status where required
+- Secure-browser status where supported
+- Proctoring status
+- Risk indicators
+- Submission status
+
+Access must be restricted to authorized faculty.
+
+---
+
+# 38. INTEGRITY REVIEW
+
+Create a dedicated review interface.
+
+Faculty can view:
+
+- Student
+- Assessment
+- Risk score
+- Risk category
+- Event timeline
+- Contributing events
+- Event explanations
+- Evidence metadata
+- Submission information
+- Review status
+
+Faculty actions:
+
+- Mark reviewed
+- Add notes
+- Request further review
+- Escalate
+- Clear an alert according to policy
+- Record final decision
+
+Maintain audit history.
+
+---
+
+# PART J — ASSESSMENT DEPLOYMENT
+
+# 39. SAVE DRAFT
+
+Faculty must be able to:
+
+- Save assessment draft
+- Resume draft
+- Edit
+- Delete draft
+- Preview
+
+Drafts must persist in MongoDB.
+
+---
+
+# 40. PREVIEW
+
+Preview the complete student experience.
+
+Include:
+
+- Assessment sections
+- MCQs
+- Coding problems
+- Instructions
+- Marks
+- Navigation
+- Timer
+- Proctoring policies
+- Secure-browser requirements
+
+Preview must not expose hidden test cases or privileged answer information unnecessarily.
+
+---
+
+# 41. DEPLOY
+
+Before deployment validate:
+
+- Assessment title
+- Assigned course
+- Subject
+- Students/sections
+- Schedule
+- Duration
+- Instructions
+- Questions
+- Coding problems
+- Test cases
+- Total marks
+- Proctoring settings
+- Secure-browser settings
+- Submission policy
+
+Display deployment confirmation.
+
+Once deployed, implement controlled modification rules.
+
+Prevent unsafe modifications during an active examination.
+
+---
+
+# PART K — DATABASE ARCHITECTURE
+
+# 42. DATABASE MODELS
+
+Design appropriate Mongoose models.
+
+Potential models:
+
+- Assessment
+- AssessmentSection
+- AssessmentTask
+- Question
+- CodingProblem
+- TestCase
+- AssessmentAssignment
+- ExamSession
+- StudentAnswer
+- CodingSubmission
+- ExecutionRecord
+- ProctoringEvent
+- RiskAssessment
+- FacultyReview
+- AuditLog
+
+Use appropriate relationships.
+
+Create indexes.
+
+Avoid unnecessary duplication.
+
+Protect sensitive information.
+
+---
+
+# PART L — API ARCHITECTURE
+
+# 43. API DESIGN
+
+Follow the existing API versioning and conventions.
+
+Separate:
+
+- Routes
+- Controllers
+- Services
+- Models
+- Validators
+- Middleware
+
+Potential endpoints:
+
+## Assessments
+
+GET /api/v1/assessments
+
+GET /api/v1/assessments/:id
+
+POST /api/v1/assessments
+
+PATCH /api/v1/assessments/:id
+
+DELETE /api/v1/assessments/:id
+
+POST /api/v1/assessments/:id/preview
+
+POST /api/v1/assessments/:id/deploy
+
+## Tasks
+
+POST /api/v1/assessments/:id/tasks
+
+PATCH /api/v1/assessments/:id/tasks/:taskId
+
+DELETE /api/v1/assessments/:id/tasks/:taskId
+
+POST /api/v1/assessments/:id/tasks/reorder
+
+## Coding
+
+POST /api/v1/coding/run
+
+POST /api/v1/coding/submit
+
+GET /api/v1/coding/submissions
+
+GET /api/v1/coding/submissions/:id
+
+## Exam sessions
+
+POST /api/v1/exams/:id/start
+
+GET /api/v1/exams/:id/session
+
+POST /api/v1/exams/:id/answers
+
+POST /api/v1/exams/:id/submit
+
+## Proctoring
+
+POST /api/v1/proctoring/events
+
+GET /api/v1/proctoring/events
+
+GET /api/v1/proctoring/risk
+
+## Faculty review
+
+GET /api/v1/faculty/exams/:id/monitor
+
+GET /api/v1/faculty/reviews
+
+POST /api/v1/faculty/reviews/:id/decision
+
+These are suggested routes.
+
+Adjust them to existing conventions.
+
+Enforce backend authorization.
+
+---
+
+# PART M — SECURITY
+
+# 44. SECURITY REQUIREMENTS
+
+Enforce:
+
+- Authentication
+- Authorization
+- Role-based access
+- Assessment ownership/assignment
+- Student enrollment verification
+- Session authorization
+- IDOR protection
+- Hidden test-case protection
+- Correct-answer protection
+- Marks protection
+- Judge0 credential protection
+- Source-code validation
+- Submission limits
+- Execution limits
+- Rate limiting
+- Input validation
+- Audit logging
+
+Never trust:
+
+- Student-provided marks
+- Student-provided assessment status
+- Student-provided test-case results
+- Frontend role
+- Frontend authorization
+- Frontend risk score
+
+All official results must be calculated server-side.
+
+---
+
+# PART N — TESTING
+
+# 45. UNIT TESTS
+
+Test:
+
+- Task validation
+- Question validation
+- Coding problem validation
+- Test-case validation
+- Marks calculation
+- Risk scoring
+- Event deduplication
+- Event cooldowns
+- Assessment deployment validation
+- Authorization
+- Submission rules
+- Timer logic
+
+---
+
+# 46. INTEGRATION TESTS
+
+Test:
+
+- Assessment creation
+- Draft saving
+- Task creation
+- MCQ
+- Coding tasks
+- Reordering
+- Sections
+- Marks
+- Preview
+- Deployment
+- Judge0 integration
+- Execution failures
+- Hidden test protection
+- Coding scoring
+- Exam sessions
+- Autosave
+- Final submission
+- Proctoring events
+- Risk calculation
+- Faculty review
+
+---
+
+# 47. E2E TESTS
+
+Test complete workflows:
+
+## Faculty
+
+1. Login as faculty.
+2. Create assessment.
+3. Configure course/subject.
+4. Add MCQs.
+5. Add coding problem.
+6. Configure test cases.
+7. Configure marks.
+8. Reorder tasks.
+9. Save draft.
+10. Preview.
+11. Configure exam policies.
+12. Deploy.
+
+## Student
+
+1. Login.
+2. Open assigned assessment.
+3. Verify instructions.
+4. Complete pre-exam checks.
+5. Enter secure exam mode.
+6. Answer MCQs.
+7. Run coding solution.
+8. Submit coding task.
+9. Continue examination.
+10. Autosave.
+11. Submit final examination.
+
+## Faculty review
+
+1. Open exam monitoring.
+2. Review student activity.
+3. View risk indicators.
+4. View event timeline.
+5. Review coding submissions.
+6. Record decision.
+7. Verify audit log.
+
+---
+
+# PART O — PERFORMANCE AND RELIABILITY
+
+# 48. PERFORMANCE
+
+Implement:
+
+- Backend pagination
+- Efficient database queries
+- Indexes
+- Realtime event management
+- Execution queueing
+- Rate limiting
+- Autosave optimization
+- Retry strategies
+- Timeout handling
+
+Do not overload the backend with repeated camera uploads.
+
+Use appropriate sampling and event-driven strategies.
+
+---
+
+# PART P — IMPLEMENTATION PHASES
+
+# 49. DEVELOPMENT SEQUENCE
+
+Implement these modules in controlled phases.
+
+## Phase A — Assessment Designer
+
+- Assessment configuration
+- Quiz engine
+- Task stack
+- Sections
+- Marks
+- Draft
+- Preview
+- Deployment
+
+## Phase B — Coding Engine
+
+- Coding problem management
+- Monaco
+- Language selection
+- Test cases
+- Submission workflow
+
+## Phase C — Judge0 Integration
+
+- Execution service
+- Sandbox configuration
+- Run
+- Submit
+- Result processing
+- Scoring
+
+## Phase D — Unified Student Exam
+
+- MCQs
+- Coding tasks
+- Timer
+- Navigation
+- Autosave
+- Submission
+
+## Phase E — Secure Exam Environment
+
+- Fullscreen
+- Browser monitoring
+- Secure-browser integration
+- Pre-exam checks
+- Restrictions
+- Recovery
+
+## Phase F — AI Proctoring
+
+- Camera
+- Face detection
+- Event processing
+- Proctoring policies
+- Event history
+
+## Phase G — Risk Assessment
+
+- Configurable scoring
+- Event correlation
+- Risk categories
+- Explanations
+- Faculty review
+
+## Phase H — Faculty Monitoring
+
+- Realtime monitoring
+- Student status
+- Risk review
+- Coding review
+- Final decision
+
+## Phase I — Full Integration and Testing
+
+- Security
+- Performance
+- Unit tests
+- Integration tests
+- E2E
+- Docker
+- Deployment
+- Documentation
+
+Do not attempt to implement every phase in a single uncontrolled coding session.
+
+---
+
+# PART Q — ACCEPTANCE CRITERIA
+
+# 50. FINAL ACCEPTANCE
+
+The unified system is complete only when:
+
+## Assessment Designer
+
+- Faculty can create assessment.
+- Faculty can add MCQs.
+- Faculty can add coding tasks.
+- Faculty can add descriptive questions.
+- Faculty can add sections.
+- Faculty can reorder tasks.
+- Marks calculate correctly.
+- Draft persistence works.
+- Preview works.
+- Deployment works.
+
+## Coding Engine
+
+- Coding problems work.
+- Monaco works.
+- Language selection works.
+- Judge0 executes actual code.
+- Run works.
+- Submit works.
+- Test cases work.
+- Hidden tests are protected.
+- Scoring works.
+- Submission limits work.
+
+## Examination
+
+- Students can access assigned examinations.
+- MCQ answers persist.
+- Coding submissions persist.
+- Timer works.
+- Autosave works.
+- Final submission works.
+- Recovery works.
+
+## Security
+
+- Backend authorization works.
+- Hidden tests remain protected.
+- Correct answers remain protected.
+- Judge0 credentials remain private.
+- Student code is sandboxed.
+- Exam session protection works.
+
+## Proctoring
+
+- Camera works when required.
+- Face detection works where implemented.
+- Events are recorded.
+- Risk scores are explainable.
+- Risk assessment is configurable.
+- Faculty review works.
+- No automatic punishment from AI prediction alone.
+
+## Secure examination
+
+- Fullscreen monitoring works.
+- Browser events are detected.
+- Secure-browser integration is tested where supported.
+- Restrictions are accurately documented.
+- No false claims of complete browser lockdown.
+
+## Quality
+
+- Unit tests pass.
+- Integration tests pass.
+- E2E tests pass.
+- Build passes.
+- Lint passes.
+- Docker verification passes.
+- Documentation is complete.
+- No critical security issues remain.
+
+---
+
+# 51. FINAL REPORT
+
+At completion provide:
+
+1. Architecture
+2. Assessment Designer features
+3. Quiz Engine features
+4. Coding Engine features
+5. Judge0 integration
+6. Secure examination features
+7. AI proctoring features
+8. Risk engine
+9. Faculty monitoring
+10. Student examination interface
+11. Database models
+12. API endpoints
+13. Security controls
+14. Test results
+15. Build/lint results
+16. Docker verification
+17. Deployment instructions
+18. Remaining limitations
+19. Files created and modified
+
+Do not claim any feature is complete unless it is actually implemented, integrated and tested.
+
+Do not replace real functionality with mock data.
+
+Do not expose hidden test cases.
+
+Do not run student code outside an isolated execution sandbox.
+
+Do not automatically punish students based only on AI risk predictions.
+
+Do not start unrelated phases without approval.
+
+The objective is to build a complete, secure, maintainable, institutional-grade examination platform that combines MCQ assessments, programming examinations, secure exam delivery, AI-assisted proctoring and explainable malpractice risk assessment within the NSAFEE ecosystem.

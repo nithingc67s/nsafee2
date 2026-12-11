@@ -1,0 +1,6 @@
+{
+  "name": "NSAFEE",
+  "description": "NSAFEE (Proctor. Assess. Manage.) — Secure academic examination, academic management, and AI-powered proctoring platform.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

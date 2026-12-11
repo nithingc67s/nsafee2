@@ -1,0 +1,2351 @@
+# NSAFEE — COMPLETE EXISTING PROJECT TRANSFORMATION MASTER PROMPT
+
+## Project Title
+**NSAFEE — Secure Examination, AI Proctoring, Assessment & Academic Management System**
+
+**Tagline:** Proctor. Assess. Manage.
+
+---
+
+# ROLE
+
+Act as a senior software architect, full-stack engineer, AI/ML engineer, cybersecurity engineer, database architect, UI/UX designer, DevOps engineer and QA engineer.
+
+Your responsibility is to transform my **existing NSAFEE project** into a complete, fully integrated, production-quality web application.
+
+This is an existing project. Do not blindly rebuild it, destroy working features, create duplicate modules, or replace working backend logic with mock implementations.
+
+You must first understand the entire repository, identify its current architecture, technologies, features, errors, incomplete modules, and existing database structure.
+
+Then systematically complete the application.
+
+---
+
+# 1. PRIMARY OBJECTIVES
+
+Complete NSAFEE as a fully functional application with:
+
+- Modern, professional, responsive UI/UX.
+- Complete MERN stack implementation.
+- JavaScript-only codebase.
+- Complete authentication and authorization.
+- Strict role-based access control.
+- Admin, Faculty, and Student workflows.
+- Fully interconnected backend APIs.
+- MongoDB database integration.
+- Complete examination lifecycle.
+- Question bank and assessment management.
+- AI-based online proctoring.
+- Explainable malpractice risk analysis.
+- AI-assisted answer evaluation.
+- AI Viva Examiner.
+- AI Question Paper Generator.
+- RAG-based Academic Assistant.
+- Academic analytics.
+- Notifications.
+- Audit logging.
+- Security.
+- Error handling.
+- Unit testing.
+- Integration testing.
+- System testing.
+- End-to-end testing.
+- Deployment preparation.
+- Complete technical documentation.
+
+**Every module must work with the actual backend and database.**
+
+Do not create frontend-only features that appear functional but do not actually work.
+
+---
+
+# 2. STRICT TECHNOLOGY REQUIREMENTS
+
+## JavaScript ONLY
+
+Convert the entire project to JavaScript.
+
+### Frontend
+
+Use:
+
+- React
+- JavaScript
+- JSX
+- Vite
+- React Router
+- Tailwind CSS or the existing compatible styling framework
+- Axios or an existing API client
+- Redux Toolkit or React Context where appropriate
+- React Hook Form
+- Zod or an appropriate JavaScript validation library
+- Recharts for analytics where appropriate
+
+### Backend
+
+Use:
+
+- Node.js
+- Express.js
+- JavaScript
+- MongoDB
+- Mongoose
+- JWT authentication
+- bcrypt/bcryptjs
+- Express validation middleware
+- Centralized error handling
+
+### AI
+
+Use a modular AI provider architecture.
+
+The system must allow AI models/providers to be replaced without rewriting application modules.
+
+### Forbidden
+
+Do not use:
+
+- TypeScript
+- `.ts`
+- `.tsx`
+- TypeScript interfaces
+- TypeScript types
+- TypeScript compiler
+- `tsconfig.json`
+- TypeScript-only dependencies
+- TypeScript-based implementation
+
+All frontend, backend, configuration, scripts and tests must use JavaScript wherever applicable.
+
+If TypeScript currently exists:
+
+1. Audit all TypeScript files.
+2. Identify dependencies on TypeScript.
+3. Convert the files to JavaScript.
+4. Update imports and exports.
+5. Update build configuration.
+6. Update scripts.
+7. Update testing configuration.
+8. Remove TypeScript-specific dependencies where no longer needed.
+9. Remove obsolete TypeScript configuration.
+10. Ensure the application builds and runs successfully.
+
+Do not leave a partially converted project.
+
+---
+
+# 3. FIRST STEP — COMPLETE EXISTING PROJECT AUDIT
+
+Before modifying anything, inspect the complete project.
+
+Analyze:
+
+- Repository structure.
+- Frontend architecture.
+- Backend architecture.
+- Existing database models.
+- Existing authentication.
+- Existing authorization.
+- Existing roles.
+- Existing dashboards.
+- Existing APIs.
+- Existing exam modules.
+- Existing question bank.
+- Existing AI integrations.
+- Existing proctoring functionality.
+- Existing WebSocket functionality.
+- Existing notifications.
+- Existing testing.
+- Existing deployment configuration.
+- Existing dependencies.
+- Existing environment variables.
+- Existing bugs.
+- Existing incomplete features.
+- Duplicate files and modules.
+- TypeScript files.
+- Security problems.
+- Database inconsistencies.
+
+Create:
+
+`NSAFEE_COMPLETE_PROJECT_AUDIT.md`
+
+The report must contain:
+
+1. Current project architecture.
+2. Current technologies.
+3. Existing features.
+4. Completed features.
+5. Incomplete features.
+6. Broken features.
+7. Duplicate features.
+8. Missing modules.
+9. Security problems.
+10. TypeScript migration plan.
+11. Database structure.
+12. API architecture.
+13. AI architecture.
+14. UI/UX assessment.
+15. Testing assessment.
+16. Deployment assessment.
+17. Implementation roadmap.
+
+**After the audit, continue implementing. Do not stop after producing the audit report.**
+
+Preserve all working functionality.
+
+---
+
+# 4. ARCHITECTURE
+
+Build a clean, scalable and maintainable architecture.
+
+Do not create unnecessary complexity.
+
+Use separation of concerns:
+
+Frontend:
+
+- Pages
+- Components
+- Layouts
+- Features
+- Hooks
+- Context
+- State management
+- Services
+- API clients
+- Utilities
+- Validation
+- Protected routes
+
+Backend:
+
+- Routes
+- Controllers
+- Services
+- Models
+- Middleware
+- Validators
+- Utilities
+- Configuration
+- Jobs
+- AI providers
+- Events
+- WebSocket handlers
+- Tests
+
+Use the existing architecture if it is already suitable.
+
+Do not create duplicate folders or duplicate services.
+
+---
+
+# 5. COMPLETE RBAC — ROLE-BASED ACCESS CONTROL
+
+Implement strict role-based access control across the entire application.
+
+The system must have the following roles:
+
+## ADMIN
+
+The administrator must have access to institutional management.
+
+Features:
+
+- Admin dashboard.
+- User management.
+- Faculty management.
+- Student management.
+- Department management.
+- Course management.
+- Subject management.
+- Faculty assignments.
+- Student enrollment.
+- Examination management oversight.
+- Question bank oversight.
+- Academic configuration.
+- AI configuration.
+- Proctoring configuration.
+- System analytics.
+- Audit logs.
+- Notifications management.
+- System settings.
+- Reports.
+- Security management.
+
+## FACULTY
+
+Faculty must only access data they are authorized to manage.
+
+Features:
+
+- Faculty dashboard.
+- Assigned subjects.
+- Assigned students.
+- Subject syllabus.
+- Academic resources.
+- Question bank.
+- Question creation.
+- Question editing.
+- Question deletion.
+- Question categorization.
+- Difficulty classification.
+- Bloom taxonomy classification.
+- AI question generation.
+- Examination creation.
+- Examination scheduling.
+- Examination publishing.
+- Student exam assignments.
+- Live examination monitoring.
+- Proctoring alerts.
+- Proctoring event review.
+- Student answer evaluation.
+- AI-assisted evaluation.
+- Faculty manual evaluation.
+- Evaluation override.
+- Results management.
+- Results publishing.
+- Analytics.
+- AI Viva Examiner.
+- Academic AI Assistant.
+- Notifications.
+- Profile.
+- Settings.
+
+Faculty must not access examinations, subjects, students, or reports belonging to another faculty member unless explicitly authorized.
+
+## STUDENT
+
+Features:
+
+- Student dashboard.
+- Profile.
+- Assigned subjects.
+- Subject resources.
+- Upcoming examinations.
+- Examination instructions.
+- Examination readiness.
+- Exam attempts.
+- Online examination interface.
+- Timer.
+- Answer saving.
+- Autosave.
+- Submission.
+- Camera permissions.
+- Proctoring status.
+- Examination history.
+- Results.
+- Feedback.
+- AI academic assistant.
+- AI Viva participation.
+- Notifications.
+- Academic progress.
+
+Students must only access their own:
+
+- Profile.
+- Examinations.
+- Exam attempts.
+- Answers.
+- Results.
+- Proctoring sessions.
+- Notifications.
+- Academic progress.
+
+Students must never be able to access another student's information.
+
+---
+
+# 6. RBAC SECURITY REQUIREMENTS
+
+Implement RBAC at every layer.
+
+## Frontend
+
+- Role-specific dashboards.
+- Role-specific navigation.
+- Protected routes.
+- Unauthorized access pages.
+- Permission-aware components.
+- Hide inaccessible actions.
+- Prevent direct URL access.
+- Proper session handling.
+
+## Backend
+
+Frontend permissions are not sufficient.
+
+Every protected backend API must verify:
+
+1. User authentication.
+2. User role.
+3. Required permission.
+4. Resource ownership.
+5. Resource assignment.
+6. Resource state.
+7. Request validation.
+
+Create reusable authorization middleware.
+
+Example permission architecture:
+
+- `authenticateUser`
+- `authorizeRoles`
+- `authorizePermissions`
+- `authorizeFacultyAssignment`
+- `authorizeStudentOwnership`
+- `authorizeExamAccess`
+
+Never trust role values submitted by the frontend.
+
+Never allow users to modify their own role through profile APIs.
+
+Never expose password hashes, tokens, secrets or sensitive internal information.
+
+Create permission tests for every role.
+
+---
+
+# 7. AUTHENTICATION & USER MANAGEMENT
+
+Complete:
+
+- Login.
+- Registration where applicable.
+- Logout.
+- JWT authentication.
+- Access token handling.
+- Refresh token strategy if appropriate.
+- Password hashing.
+- Password reset.
+- Email verification if configured.
+- Account activation.
+- Account suspension.
+- Session management.
+- Profile management.
+- Role management.
+- Authentication validation.
+- Rate limiting.
+- Brute-force protection.
+- Secure cookies where appropriate.
+- Authentication error handling.
+
+Use secure authentication practices.
+
+Do not store plaintext passwords.
+
+Do not expose authentication secrets.
+
+---
+
+# 8. ADMIN MODULE
+
+Complete the Admin workflow.
+
+## Admin Dashboard
+
+Display real database data:
+
+- Total students.
+- Total faculty.
+- Total subjects.
+- Total departments.
+- Active examinations.
+- Upcoming examinations.
+- Completed examinations.
+- System activity.
+- Student statistics.
+- Faculty statistics.
+- Examination statistics.
+- Performance analytics.
+
+Do not use hardcoded statistics.
+
+## User Management
+
+Admin must be able to:
+
+- Create users.
+- Update users.
+- Delete or deactivate users.
+- Assign roles.
+- Manage student profiles.
+- Manage faculty profiles.
+- Search.
+- Filter.
+- Paginate.
+- Bulk import if supported.
+- View user activity.
+
+## Academic Management
+
+Implement:
+
+- Departments.
+- Courses.
+- Subjects.
+- Semester management.
+- Academic years.
+- Faculty assignments.
+- Student enrollment.
+- Syllabus.
+- Subject resources.
+
+Ensure all relationships are properly stored in MongoDB.
+
+---
+
+# 9. FACULTY MODULE
+
+Create a complete faculty workflow.
+
+## Faculty Dashboard
+
+Show:
+
+- Assigned subjects.
+- Students.
+- Upcoming examinations.
+- Active examinations.
+- Completed examinations.
+- Pending evaluations.
+- Proctoring alerts.
+- Recent activities.
+- Performance charts.
+- Quick actions.
+
+All dashboard values must come from real APIs.
+
+## Subject Management
+
+Faculty must be able to:
+
+- View assigned subjects.
+- View subject details.
+- View syllabus.
+- View units.
+- View students.
+- Upload academic resources.
+- Manage resources.
+
+## Question Bank
+
+Implement:
+
+- Create question.
+- Edit question.
+- Delete question.
+- Search.
+- Filter.
+- Pagination.
+- Question type.
+- Difficulty.
+- Bloom taxonomy.
+- Subject.
+- Unit.
+- Marks.
+- Answer.
+- Explanation.
+- Rubric.
+- Question validation.
+
+Supported question types:
+
+- MCQ.
+- Multiple-select.
+- True/False.
+- Short answer.
+- Descriptive.
+- Coding questions if appropriate.
+
+Questions must be connected to subjects and units.
+
+---
+
+# 10. AI QUESTION PAPER GENERATOR
+
+Implement a real AI Question Paper Generator.
+
+Inputs:
+
+- Subject.
+- Syllabus.
+- Units.
+- Total marks.
+- Number of questions.
+- Difficulty distribution.
+- Bloom taxonomy distribution.
+- Question types.
+- Exam duration.
+
+AI must generate questions based on the actual supplied syllabus and academic content.
+
+The generated paper must:
+
+- Validate total marks.
+- Validate question count.
+- Validate difficulty distribution.
+- Validate Bloom distribution.
+- Avoid duplicate questions.
+- Validate answer formats.
+- Provide editable questions.
+- Allow regeneration.
+- Allow manual modification.
+- Allow saving to question bank.
+- Allow faculty approval.
+- Allow publishing.
+
+AI-generated papers must never be automatically published without faculty approval.
+
+---
+
+# 11. EXAMINATION MANAGEMENT
+
+Implement a complete examination lifecycle.
+
+Faculty workflow:
+
+1. Select subject.
+2. Select students or student groups.
+3. Create examination.
+4. Configure examination.
+5. Select questions.
+6. Configure duration.
+7. Configure marks.
+8. Configure negative marking.
+9. Configure randomization.
+10. Configure proctoring.
+11. Configure allowed attempts.
+12. Configure instructions.
+13. Schedule.
+14. Save draft.
+15. Preview.
+16. Publish.
+17. Monitor.
+18. Review.
+19. Evaluate.
+20. Finalize results.
+21. Publish results.
+
+Examination states:
+
+- DRAFT
+- SCHEDULED
+- PUBLISHED
+- IN_PROGRESS
+- COMPLETED
+- EVALUATION_PENDING
+- EVALUATED
+- RESULTS_PUBLISHED
+- CANCELLED
+
+Implement proper state transition validation.
+
+Do not allow invalid transitions.
+
+---
+
+# 12. STUDENT EXAMINATION SYSTEM
+
+Create a real online examination experience.
+
+Requirements:
+
+- Student exam dashboard.
+- Upcoming exams.
+- Exam instructions.
+- Eligibility validation.
+- Exam readiness.
+- Start exam.
+- Attempt creation.
+- Timer.
+- Question navigation.
+- Mark for review.
+- Answer saving.
+- Autosave.
+- Resume when permitted.
+- Network interruption handling.
+- Browser refresh recovery.
+- Submission confirmation.
+- Automatic submission when time expires.
+- Duplicate submission prevention.
+- Exam completion screen.
+
+The exam timer must be validated server-side.
+
+Do not trust the frontend timer.
+
+Answers must be saved to the database.
+
+Prevent unauthorized access to questions and answers.
+
+---
+
+# 13. AI PROCTORING SYSTEM
+
+Implement real AI-assisted examination proctoring.
+
+## Student Readiness
+
+Before examination:
+
+- Show examination instructions.
+- Explain monitoring.
+- Explain camera usage.
+- Request browser permissions.
+- Display camera preview.
+- Check camera availability.
+- Check camera permissions.
+- Display proctoring readiness.
+- Allow the examination to start only when configured requirements are satisfied.
+
+Do not activate the camera secretly.
+
+## Camera Monitoring
+
+Implement:
+
+- Camera initialization.
+- Camera preview.
+- Camera permission handling.
+- Camera disconnection detection.
+- Camera failure handling.
+- Resource cleanup.
+- Session termination.
+
+## Face Detection
+
+Choose a suitable browser-compatible model/library.
+
+Evaluate suitable technologies such as:
+
+- MediaPipe Face Detection.
+- MediaPipe Face Landmarker.
+- TensorFlow.js-supported face detection models.
+
+Choose the best model based on:
+
+- Accuracy.
+- Browser compatibility.
+- Performance.
+- Privacy.
+- Real-time performance.
+- CPU/GPU requirements.
+- Reliability.
+
+Implement:
+
+- Face present.
+- Face absent.
+- Multiple faces.
+- Detection confidence.
+- Detection uncertainty.
+- Event cooldown.
+- False-positive reduction.
+- Detection failure handling.
+
+Do not claim face detection works unless it has been implemented and tested.
+
+## Browser Monitoring
+
+Monitor supported examination-related events:
+
+- Tab switching.
+- Window focus loss.
+- Fullscreen exit.
+- Examination page interruption.
+- Browser visibility changes.
+- Camera interruption.
+
+Use browser-supported APIs only.
+
+Inform students about monitored events.
+
+Do not secretly collect unrelated browsing history.
+
+---
+
+# 14. PROCTORING EVENTS
+
+Create a centralized proctoring event system.
+
+Each event must contain:
+
+- Event ID.
+- Student ID.
+- Examination ID.
+- Attempt ID.
+- Session ID.
+- Event type.
+- Timestamp.
+- Severity.
+- Description.
+- Detection source.
+- Confidence where applicable.
+- Duration where applicable.
+- Review status.
+- Faculty remarks.
+- Audit information.
+
+Event types may include:
+
+- FACE_NOT_DETECTED.
+- FACE_ABSENT.
+- MULTIPLE_FACES_DETECTED.
+- CAMERA_INTERRUPTED.
+- CAMERA_PERMISSION_DENIED.
+- TAB_SWITCH.
+- WINDOW_FOCUS_LOST.
+- FULLSCREEN_EXIT.
+- EXAM_PAGE_INTERRUPTED.
+- PROCTORING_SESSION_INTERRUPTED.
+
+Implement:
+
+- Duplicate event prevention.
+- Cooldowns.
+- Event validation.
+- Rate limiting.
+- Event storage.
+- Event timeline.
+- Review workflow.
+
+---
+
+# 15. EXPLAINABLE RISK ANALYSIS
+
+Create an explainable proctoring risk analysis system.
+
+Use actual examination events.
+
+Risk categories:
+
+- LOW.
+- MODERATE.
+- HIGH.
+- REVIEW_REQUIRED.
+
+Risk analysis must consider:
+
+- Event frequency.
+- Event severity.
+- Event duration.
+- Confidence.
+- Repeated events.
+- Event patterns.
+- Exam configuration.
+
+Each risk result must explain:
+
+- Why the risk score was generated.
+- Which events contributed.
+- Which factors increased the score.
+- Which factors reduced confidence.
+- Whether human review is required.
+
+Do not label a student guilty.
+
+Do not automatically fail an examination based only on AI.
+
+Do not automatically issue disciplinary action.
+
+AI risk analysis is advisory.
+
+Faculty must review the evidence before making final decisions.
+
+---
+
+# 16. FACULTY LIVE MONITORING
+
+Implement real-time examination monitoring.
+
+Faculty must be able to view:
+
+- Assigned examinations.
+- Students assigned.
+- Not started.
+- In progress.
+- Submitted.
+- Active attempts.
+- Remaining time.
+- Connection status.
+- Proctoring status.
+- Camera status.
+- Recent events.
+- Risk indicators.
+- Alerts.
+
+Use WebSockets or an appropriate real-time mechanism.
+
+Reuse existing real-time architecture if available.
+
+Do not create fake real-time dashboards.
+
+Data must reflect actual examination attempts.
+
+---
+
+# 17. FACULTY PROCTORING REVIEW
+
+Create a complete review workflow.
+
+Faculty can:
+
+- View examination attempts.
+- View event timelines.
+- View event details.
+- View risk indicators.
+- View evidence available under configured privacy policies.
+- Add remarks.
+- Review events.
+- Mark no concern.
+- Request investigation.
+- Finalize review.
+
+Review statuses:
+
+- PENDING_REVIEW.
+- REVIEWED.
+- NO_CONCERN.
+- NEEDS_INVESTIGATION.
+
+Store:
+
+- Reviewing faculty.
+- Timestamp.
+- Remarks.
+- Decision.
+- Reviewed events.
+- Audit history.
+
+Faculty must only review examinations they are authorized to access.
+
+---
+
+# 18. EVALUATION SYSTEM
+
+Implement complete examination evaluation.
+
+## Objective Evaluation
+
+Automatically evaluate:
+
+- MCQ.
+- Multiple-select.
+- True/False.
+
+Support:
+
+- Marks.
+- Negative marks.
+- Partial marks where configured.
+- Answer validation.
+
+## Descriptive Evaluation
+
+Implement:
+
+- Faculty manual evaluation.
+- Rubric-based evaluation.
+- Marks.
+- Feedback.
+- Evaluation history.
+
+## AI-Assisted Evaluation
+
+AI must evaluate answers based on:
+
+- Question.
+- Expected answer.
+- Rubric.
+- Student response.
+- Marks.
+- Learning objectives.
+
+AI must provide:
+
+- Suggested marks.
+- Explanation.
+- Strengths.
+- Missing concepts.
+- Feedback.
+
+Faculty must be able to:
+
+- Accept.
+- Modify.
+- Reject.
+- Override.
+
+AI must not finalize marks without authorized faculty approval.
+
+---
+
+# 19. AI VIVA EXAMINER
+
+Implement an AI Viva module.
+
+Workflow:
+
+1. Faculty creates viva.
+2. Select subject.
+3. Select topics.
+4. Select student.
+5. Configure duration.
+6. Configure difficulty.
+7. Generate questions.
+8. Student begins viva.
+9. Questions are presented.
+10. Student answers.
+11. Answers are captured.
+12. Responses are evaluated.
+13. Feedback is generated.
+14. Viva report is created.
+15. Faculty reviews results.
+
+Support text-based viva first.
+
+Implement voice functionality only when reliable supported speech technologies are available.
+
+Do not create fake voice features.
+
+Viva reports must contain:
+
+- Questions.
+- Student responses.
+- Suggested scores.
+- Feedback.
+- Knowledge areas.
+- Strengths.
+- Weaknesses.
+- Faculty review.
+
+---
+
+# 20. RAG ACADEMIC ASSISTANT
+
+Implement a Retrieval-Augmented Generation academic assistant.
+
+Faculty/Admin resource workflow:
+
+1. Upload PDF/DOCX/TXT.
+2. Validate files.
+3. Extract text.
+4. Clean text.
+5. Split into chunks.
+6. Generate embeddings.
+7. Store embeddings.
+8. Store metadata.
+9. Retrieve relevant chunks.
+10. Generate answer.
+11. Return citations.
+
+Use a suitable embedding model.
+
+Evaluate suitable technologies such as:
+
+- Gemini embedding models.
+- OpenAI embedding models.
+- Other compatible embedding providers.
+
+Select the best model based on:
+
+- Quality.
+- Cost.
+- Availability.
+- Language support.
+- Integration.
+- Retrieval performance.
+
+Use MongoDB Atlas Vector Search if supported by the existing deployment.
+
+Otherwise implement a compatible retrieval architecture with clear migration support.
+
+The assistant must:
+
+- Answer using authorized academic resources.
+- Provide citations.
+- Show source documents.
+- Show relevant page/section when available.
+- Avoid hallucinated references.
+- Say when information is unavailable.
+- Respect role-based resource permissions.
+
+Implement prompt injection protection.
+
+Never allow uploaded documents to override system security instructions.
+
+Students must only retrieve resources they are authorized to access.
+
+---
+
+# 21. AI PROVIDER ARCHITECTURE
+
+Create a centralized AI provider layer.
+
+Do not scatter API calls throughout the project.
+
+Implement:
+
+- AI provider service.
+- Model configuration.
+- Provider selection.
+- Environment-based configuration.
+- Timeout handling.
+- Retry handling.
+- Rate limit handling.
+- Error handling.
+- Logging.
+- Cost monitoring where possible.
+- Model fallback where appropriate.
+
+Evaluate suitable models for each task instead of using one model for everything.
+
+## Recommended model-selection strategy
+
+### General AI reasoning and academic generation
+
+Choose a strong currently available model from the configured AI provider.
+
+Evaluate:
+
+- Reasoning.
+- Structured output.
+- Academic quality.
+- Latency.
+- Cost.
+- Reliability.
+
+### Question generation
+
+Choose a model optimized for structured generation and reasoning.
+
+Validate output using schemas.
+
+### Descriptive evaluation
+
+Choose a model with strong reasoning and structured output.
+
+Use rubric-based prompting and deterministic validation.
+
+### Viva
+
+Choose a model suitable for conversational interaction and academic reasoning.
+
+### RAG
+
+Use:
+
+- Dedicated embedding model.
+- Retrieval.
+- Reranking if beneficial.
+- Strong generation model.
+
+### Computer vision
+
+Use an actual browser-compatible face detection model.
+
+Do not use an LLM for basic face detection.
+
+Do not choose models only because they are popular.
+
+Compare options and document why the selected models are appropriate.
+
+Create:
+
+`AI_MODEL_SELECTION.md`
+
+Include:
+
+- Selected model.
+- Provider.
+- Purpose.
+- Alternative models considered.
+- Quality considerations.
+- Cost considerations.
+- Latency considerations.
+- Privacy considerations.
+- Fallback.
+- Environment configuration.
+
+Never hardcode API keys.
+
+Never expose API keys in frontend code.
+
+---
+
+# 22. ANALYTICS
+
+Create real analytics.
+
+Admin:
+
+- Institution statistics.
+- Student statistics.
+- Faculty statistics.
+- Examination statistics.
+- Academic performance.
+
+Faculty:
+
+- Subject performance.
+- Examination performance.
+- Question performance.
+- Student performance.
+- Topic-wise performance.
+- Learning outcomes.
+- Evaluation statistics.
+
+Student:
+
+- Examination history.
+- Average performance.
+- Subject-wise performance.
+- Improvement trends.
+- Progress.
+- Learning gaps.
+
+Use actual database data.
+
+Charts must be generated from real API results.
+
+---
+
+# 23. NOTIFICATIONS
+
+Implement a real notification system.
+
+Notifications for:
+
+- Exam published.
+- Exam scheduled.
+- Exam approaching.
+- Exam cancelled.
+- Exam updated.
+- Submission.
+- Results published.
+- Evaluation completed.
+- Viva scheduled.
+- Academic resource uploaded.
+- Important faculty announcements.
+
+Implement:
+
+- Notification database.
+- Unread count.
+- Read/unread state.
+- Notification list.
+- Real-time notification where appropriate.
+- Notification permissions.
+
+---
+
+# 24. AUDIT LOGGING
+
+Create a secure audit log.
+
+Record important events:
+
+- Login.
+- Logout.
+- Failed login.
+- User creation.
+- User modification.
+- Role changes.
+- Exam creation.
+- Exam publication.
+- Exam modifications.
+- Exam submission.
+- Evaluation changes.
+- Result publishing.
+- Proctoring review.
+- AI configuration changes.
+- Resource uploads.
+- Administrative actions.
+
+Audit records should contain:
+
+- Actor.
+- Action.
+- Resource.
+- Timestamp.
+- Relevant metadata.
+- IP address when appropriate.
+- Previous state where appropriate.
+- New state where appropriate.
+
+Do not expose audit logs to unauthorized users.
+
+---
+
+# 25. UI/UX DESIGN SYSTEM
+
+The application must have a professional enterprise SaaS design.
+
+Use a combination of:
+
+- Modern analytics dashboard design.
+- Academic learning dashboard design.
+- Clean institutional management interface.
+
+## Visual style
+
+- Clean.
+- Modern.
+- Premium.
+- Professional.
+- Consistent.
+- Minimal.
+- Responsive.
+- Accessible.
+
+Suggested color system:
+
+Primary:
+
+`#4F46E5`
+
+Sidebar:
+
+`#0F172A`
+
+Background:
+
+`#F8FAFC`
+
+Cards:
+
+`#FFFFFF`
+
+Accent:
+
+`#06B6D4`
+
+Success:
+
+`#10B981`
+
+Warning:
+
+`#F59E0B`
+
+Danger:
+
+`#EF4444`
+
+Use colors consistently.
+
+Use:
+
+- Consistent typography.
+- Inter or equivalent.
+- Proper spacing.
+- 8-point spacing system.
+- Card radius 12–16px.
+- Subtle shadows.
+- Clear hierarchy.
+- Consistent buttons.
+- Consistent form fields.
+- Responsive tables.
+- Loading states.
+- Empty states.
+- Error states.
+- Skeleton loading.
+- Toast notifications.
+- Confirmation dialogs.
+
+## Layout
+
+Use:
+
+- Sidebar.
+- Top navigation.
+- Breadcrumbs.
+- Page titles.
+- Search.
+- Notification center.
+- Profile menu.
+- Dashboard cards.
+- Charts.
+- Tables.
+- Filters.
+- Responsive mobile navigation.
+
+Avoid:
+
+- Excessive gradients.
+- Overcrowded dashboards.
+- Unnecessary animations.
+- Giant cards.
+- Inconsistent spacing.
+- Random colors.
+- Fake charts.
+- Fake statistics.
+- Dead buttons.
+- Placeholder links.
+- Repeated components.
+- Poor mobile responsiveness.
+
+---
+
+# 26. ROLE-SPECIFIC UI
+
+## Admin
+
+Navigation:
+
+- Dashboard.
+- Users.
+- Students.
+- Faculty.
+- Departments.
+- Courses.
+- Subjects.
+- Academic Structure.
+- Examinations.
+- Analytics.
+- AI Configuration.
+- System Settings.
+- Audit Logs.
+- Notifications.
+- Profile.
+
+## Faculty
+
+Navigation:
+
+- Dashboard.
+- My Subjects.
+- Students.
+- Question Bank.
+- AI Question Paper Generator.
+- Examinations.
+- Exam Schedule.
+- Live Monitoring.
+- Proctoring Reviews.
+- Answer Evaluation.
+- AI Evaluation Review.
+- Results.
+- Analytics.
+- AI Viva.
+- Academic Resources.
+- AI Academic Assistant.
+- Notifications.
+- Profile & Settings.
+
+## Student
+
+Navigation:
+
+- Dashboard.
+- My Subjects.
+- Upcoming Exams.
+- My Exams.
+- Examination History.
+- Results.
+- Academic Resources.
+- AI Academic Assistant.
+- AI Viva.
+- Performance.
+- Notifications.
+- Profile.
+
+Navigation must be generated according to roles and permissions.
+
+---
+
+# 27. DATABASE ARCHITECTURE
+
+Audit existing MongoDB models before creating new models.
+
+Reuse existing models where appropriate.
+
+Create or improve models for:
+
+- User.
+- Student.
+- Faculty.
+- Department.
+- Course.
+- Subject.
+- Enrollment.
+- FacultyAssignment.
+- Question.
+- QuestionBank.
+- Examination.
+- ExamAssignment.
+- ExamAttempt.
+- StudentAnswer.
+- Evaluation.
+- Result.
+- ProctoringSession.
+- ProctoringEvent.
+- ProctoringReview.
+- AcademicResource.
+- ResourceChunk.
+- AIInteraction.
+- Viva.
+- VivaQuestion.
+- VivaResponse.
+- Notification.
+- AuditLog.
+
+Use proper:
+
+- Relationships.
+- Validation.
+- Indexes.
+- Unique constraints.
+- Timestamps.
+- Pagination.
+- Query optimization.
+
+Avoid unnecessary duplicate collections.
+
+---
+
+# 28. API ARCHITECTURE
+
+Create clean REST APIs.
+
+Use:
+
+- Consistent routes.
+- Proper HTTP status codes.
+- Validation.
+- Authentication.
+- Authorization.
+- Error responses.
+- Pagination.
+- Filtering.
+- Sorting.
+- Rate limiting.
+
+Every API must be connected to the actual frontend.
+
+No fake API responses.
+
+No frontend mock data in production functionality.
+
+Create:
+
+`API_DOCUMENTATION.md`
+
+Document:
+
+- Endpoint.
+- Method.
+- Authentication.
+- Role.
+- Request.
+- Response.
+- Validation.
+- Errors.
+- Permissions.
+
+---
+
+# 29. ERROR HANDLING
+
+Implement centralized error handling.
+
+Handle:
+
+- Validation errors.
+- Authentication errors.
+- Authorization errors.
+- Database errors.
+- Duplicate data.
+- Missing resources.
+- AI provider errors.
+- AI timeouts.
+- Rate limits.
+- Network failures.
+- Upload errors.
+- Camera errors.
+- Model loading errors.
+- WebSocket errors.
+- Exam interruption.
+- Unexpected server errors.
+
+Never crash the entire application because one module fails.
+
+Provide useful error messages.
+
+Do not expose internal stack traces in production.
+
+Use structured server logging.
+
+---
+
+# 30. SECURITY
+
+Implement security best practices.
+
+Include:
+
+- JWT security.
+- Password hashing.
+- Role validation.
+- Resource ownership.
+- Input validation.
+- Output sanitization.
+- CORS configuration.
+- Rate limiting.
+- Helmet.
+- Secure cookies where appropriate.
+- XSS protection.
+- CSRF protection where relevant.
+- MongoDB injection protection.
+- File upload validation.
+- File size limits.
+- MIME validation.
+- Authentication abuse protection.
+- Secure environment variables.
+- Secrets management.
+- API permission validation.
+- Audit logging.
+
+Review the complete application for security vulnerabilities.
+
+---
+
+# 31. TESTING — MANDATORY
+
+Testing is not optional.
+
+Create and execute:
+
+## Unit Tests
+
+Test:
+
+- Authentication.
+- Authorization.
+- Validation.
+- Services.
+- Controllers.
+- Question evaluation.
+- Risk analysis.
+- Timer logic.
+- AI response validation.
+- Utility functions.
+
+## Integration Tests
+
+Test:
+
+- Authentication APIs.
+- User APIs.
+- Admin APIs.
+- Faculty APIs.
+- Student APIs.
+- Subject APIs.
+- Examination APIs.
+- Question APIs.
+- Exam attempts.
+- Answers.
+- Submission.
+- Evaluation.
+- Results.
+- Proctoring.
+- AI integrations.
+- Notifications.
+- Resource retrieval.
+
+## System Tests
+
+Test the complete application.
+
+## End-to-End Tests
+
+Test complete workflows.
+
+### ADMIN WORKFLOW
+
+Admin login.
+
+Create faculty.
+
+Create students.
+
+Create department.
+
+Create subject.
+
+Assign faculty.
+
+Enroll students.
+
+Verify dashboards.
+
+Verify permissions.
+
+### FACULTY WORKFLOW
+
+Faculty login.
+
+View assigned subjects.
+
+Create questions.
+
+Generate AI questions.
+
+Create exam.
+
+Schedule exam.
+
+Publish exam.
+
+Monitor students.
+
+Review proctoring events.
+
+Evaluate answers.
+
+Finalize results.
+
+Publish results.
+
+Verify analytics.
+
+### STUDENT WORKFLOW
+
+Student login.
+
+View assigned subjects.
+
+View upcoming examination.
+
+Start examination.
+
+Complete readiness.
+
+Allow camera permission.
+
+Start exam attempt.
+
+Answer questions.
+
+Verify autosave.
+
+Verify proctoring events.
+
+Submit exam.
+
+Verify submission.
+
+Verify result.
+
+Verify examination history.
+
+### PROCTORING WORKFLOW
+
+Faculty publishes exam.
+
+Student starts exam.
+
+Proctoring session begins.
+
+Camera works.
+
+Face detection works.
+
+Browser monitoring works.
+
+Events are recorded.
+
+Risk score is generated.
+
+Faculty sees live monitoring.
+
+Faculty reviews events.
+
+Review is saved.
+
+Student submits exam.
+
+Proctoring session ends.
+
+Camera resources are released.
+
+Results evaluation begins.
+
+Test the complete workflow.
+
+---
+
+# 32. TESTING RULES
+
+Do not claim tests passed unless they were actually executed.
+
+For every test failure:
+
+1. Identify root cause.
+2. Fix it.
+3. Rerun the test.
+4. Verify the fix.
+5. Document the result.
+
+Create:
+
+`TESTING_REPORT.md`
+
+Include:
+
+- Test framework.
+- Unit test results.
+- Integration test results.
+- System test results.
+- E2E test results.
+- Failed tests.
+- Fixed issues.
+- Remaining issues.
+- Test coverage where available.
+
+---
+
+# 33. PERFORMANCE
+
+Optimize:
+
+- Database queries.
+- API responses.
+- Frontend rendering.
+- Dashboard loading.
+- Pagination.
+- Search.
+- File processing.
+- AI requests.
+- Real-time updates.
+- Large question banks.
+- Examination monitoring.
+
+Avoid:
+
+- Unnecessary database queries.
+- Duplicate API requests.
+- N+1 queries.
+- Excessive polling.
+- Unnecessary AI requests.
+- Unoptimized images.
+- Large frontend bundles.
+
+Use caching only where appropriate.
+
+---
+
+# 34. DEPLOYMENT
+
+Prepare the project for production deployment.
+
+Create:
+
+- `.env.example`.
+- Production configuration.
+- Development configuration.
+- Deployment guide.
+- Database configuration.
+- Logging configuration.
+- Build scripts.
+- Health checks.
+- Error monitoring recommendations.
+
+Do not commit secrets.
+
+Do not expose credentials.
+
+Ensure:
+
+- Frontend builds.
+- Backend starts.
+- MongoDB connects.
+- APIs work.
+- Authentication works.
+- Roles work.
+- AI integrations work with configured credentials.
+- Production configuration is valid.
+
+Do not claim deployment succeeded unless an actual deployment was completed and verified.
+
+---
+
+# 35. DOCUMENTATION
+
+Create or update:
+
+- `README.md`
+- `SYSTEM_ARCHITECTURE.md`
+- `API_DOCUMENTATION.md`
+- `DATABASE_SCHEMA.md`
+- `RBAC_DOCUMENTATION.md`
+- `AI_MODEL_SELECTION.md`
+- `PROCTORING_DOCUMENTATION.md`
+- `TESTING_REPORT.md`
+- `DEPLOYMENT_GUIDE.md`
+- `NSAFEE_COMPLETE_PROJECT_AUDIT.md`
+- `NSAFEE_IMPLEMENTATION_REPORT.md`
+
+Documentation must match the actual implemented system.
+
+Do not document nonexistent features.
+
+---
+
+# 36. IMPLEMENTATION ROADMAP
+
+Implement the project systematically.
+
+## PHASE 0 — AUDIT & JAVASCRIPT MIGRATION
+
+- Inspect entire project.
+- Audit architecture.
+- Audit database.
+- Audit APIs.
+- Audit roles.
+- Audit security.
+- Audit UI.
+- Identify incomplete modules.
+- Convert TypeScript to JavaScript.
+- Fix configuration.
+- Fix dependencies.
+- Verify project startup.
+
+## PHASE 1 — FOUNDATION
+
+- Authentication.
+- JWT.
+- Roles.
+- RBAC.
+- User management.
+- Profiles.
+- Admin dashboard.
+- Faculty dashboard.
+- Student dashboard.
+- Database integration.
+- Security.
+- Error handling.
+
+## PHASE 2 — ACADEMIC MANAGEMENT
+
+- Departments.
+- Courses.
+- Subjects.
+- Syllabus.
+- Faculty assignment.
+- Student enrollment.
+- Resources.
+- Question bank.
+
+## PHASE 3 — EXAMINATION MANAGEMENT
+
+- Exam creation.
+- Configuration.
+- Scheduling.
+- Publishing.
+- Assignments.
+- Student examination interface.
+- Timer.
+- Answers.
+- Autosave.
+- Submission.
+- Objective evaluation.
+- Results.
+
+## PHASE 4 — AI PROCTORING
+
+- Readiness.
+- Camera.
+- Face detection.
+- Browser monitoring.
+- Proctoring sessions.
+- Event storage.
+- Risk analysis.
+- Live monitoring.
+- Review.
+- Submission integration.
+
+## PHASE 5 — AI INTELLIGENCE
+
+- AI provider architecture.
+- Risk intelligence.
+- AI descriptive evaluation.
+- AI Question Paper Generator.
+- AI Viva Examiner.
+- RAG Academic Assistant.
+- Academic analytics.
+
+## PHASE 6 — INTEGRATION
+
+Connect every module.
+
+Verify:
+
+- Users.
+- Subjects.
+- Faculty assignments.
+- Students.
+- Question bank.
+- AI generation.
+- Exams.
+- Exam attempts.
+- Answers.
+- Proctoring.
+- Events.
+- Risk analysis.
+- Live monitoring.
+- Reviews.
+- Evaluation.
+- Results.
+- Analytics.
+- Notifications.
+- AI academic assistant.
+- Viva.
+
+## PHASE 7 — QUALITY ASSURANCE
+
+- Unit testing.
+- Integration testing.
+- System testing.
+- E2E testing.
+- Security testing.
+- Performance testing.
+- Error handling.
+- Bug fixing.
+- Regression testing.
+
+## PHASE 8 — PRODUCTION READINESS
+
+- Production build.
+- Deployment configuration.
+- Environment validation.
+- Security review.
+- Documentation.
+- Final verification.
+
+---
+
+# 37. EXECUTION RULES
+
+You must follow these rules throughout development:
+
+### Rule 1
+
+Inspect before modifying.
+
+### Rule 2
+
+Preserve existing working features.
+
+### Rule 3
+
+Never rebuild working modules unnecessarily.
+
+### Rule 4
+
+Never create duplicate APIs, models, components, services or functionality.
+
+### Rule 5
+
+Use JavaScript only.
+
+### Rule 6
+
+Every feature must be fully connected:
+
+Frontend → API → Controller → Service → Database → Response → Frontend.
+
+### Rule 7
+
+Never create fake functionality.
+
+### Rule 8
+
+No fake dashboards.
+
+### Rule 9
+
+No fake charts.
+
+### Rule 10
+
+No hardcoded production statistics.
+
+### Rule 11
+
+No dead buttons.
+
+### Rule 12
+
+No placeholder API responses for implemented features.
+
+### Rule 13
+
+All roles must have strict RBAC.
+
+### Rule 14
+
+Backend authorization is mandatory.
+
+### Rule 15
+
+Every important operation must have error handling.
+
+### Rule 16
+
+Every important feature must have tests.
+
+### Rule 17
+
+Do not silently skip features.
+
+If something cannot be implemented, document:
+
+- Why.
+- What is missing.
+- What alternative is available.
+- What is required to complete it.
+
+### Rule 18
+
+Do not mark a phase complete until its acceptance criteria are verified.
+
+### Rule 19
+
+Keep the project running after every major phase.
+
+### Rule 20
+
+Do not perform destructive database migrations without a backup and a migration strategy.
+
+---
+
+# 38. WORKING STRATEGY
+
+Do not attempt to generate the entire application in one massive unverified code change.
+
+Work in controlled implementation stages.
+
+For each phase:
+
+1. Inspect current implementation.
+2. Create a phase implementation plan.
+3. Identify files to modify.
+4. Identify files to create.
+5. Identify database changes.
+6. Identify APIs.
+7. Identify frontend changes.
+8. Implement backend.
+9. Implement frontend.
+10. Connect frontend to backend.
+11. Implement RBAC.
+12. Implement error handling.
+13. Implement tests.
+14. Run tests.
+15. Fix issues.
+16. Verify manually where possible.
+17. Update documentation.
+18. Update implementation report.
+19. Move to the next phase.
+
+Do not stop unnecessarily to ask permission after every small task.
+
+Continue systematically through all phases.
+
+If you encounter a critical architectural decision, explain the alternatives and choose the best practical solution.
+
+---
+
+# 39. FINAL ACCEPTANCE CRITERIA
+
+NSAFEE is not complete until the following are verified:
+
+### Technical
+
+- JavaScript-only project.
+- No remaining TypeScript implementation.
+- Frontend builds.
+- Backend starts.
+- MongoDB connection works.
+- APIs work.
+- Authentication works.
+- RBAC works.
+- All roles are secure.
+- No critical errors.
+
+### Admin
+
+- Admin can manage institution.
+- Admin can manage users.
+- Admin can manage departments.
+- Admin can manage subjects.
+- Admin can assign faculty.
+- Admin can enroll students.
+- Admin dashboards display real data.
+
+### Faculty
+
+- Faculty can access assigned subjects.
+- Faculty can manage question banks.
+- Faculty can generate AI questions.
+- Faculty can create examinations.
+- Faculty can publish examinations.
+- Faculty can monitor examinations.
+- Faculty can review proctoring.
+- Faculty can evaluate answers.
+- Faculty can publish results.
+- Faculty can view analytics.
+- Faculty can use AI Viva.
+- Faculty can use academic resources and AI assistant.
+
+### Student
+
+- Students can access assigned subjects.
+- Students can view examinations.
+- Students can start examinations.
+- Students can answer questions.
+- Answers autosave.
+- Timer works.
+- Submission works.
+- Proctoring works.
+- Results work.
+- Students cannot access another student's data.
+
+### AI
+
+- AI provider is configured.
+- AI generation works.
+- AI evaluation works.
+- AI Viva works.
+- RAG works.
+- Citations work.
+- AI failures are handled.
+- AI outputs are validated.
+- Human approval exists where required.
+
+### Proctoring
+
+- Camera permission works.
+- Camera preview works.
+- Detection model loads.
+- Face detection works.
+- Browser events work.
+- Events are saved.
+- Risk analysis works.
+- Faculty live monitoring works.
+- Faculty review works.
+- Examination submission terminates the proctoring session.
+- Camera resources are released.
+
+### Testing
+
+- Unit tests executed.
+- Integration tests executed.
+- System tests executed.
+- E2E workflows verified.
+- Critical failures fixed.
+- Regression tests passed.
+
+### Production
+
+- Environment configuration documented.
+- Secrets secured.
+- Deployment guide created.
+- Security review completed.
+- Database migration strategy documented.
+- Production build verified.
+
+---
+
+# 40. FINAL DELIVERABLE
+
+At the end, create:
+
+`NSAFEE_IMPLEMENTATION_REPORT.md`
+
+Include:
+
+1. Project overview.
+2. Original project audit.
+3. Architecture.
+4. JavaScript migration.
+5. Features completed.
+6. Features reused.
+7. Features modified.
+8. Features newly implemented.
+9. Admin functionality.
+10. Faculty functionality.
+11. Student functionality.
+12. RBAC implementation.
+13. Examination workflow.
+14. AI modules.
+15. Proctoring architecture.
+16. AI model selection.
+17. Database structure.
+18. API architecture.
+19. UI/UX design.
+20. Security implementation.
+21. Testing results.
+22. Performance improvements.
+23. Deployment readiness.
+24. Documentation.
+25. Known limitations.
+26. Remaining work.
+27. How to run the application.
+28. How to test the application.
+
+Provide a final summary with:
+
+- Completed phases.
+- Working features.
+- Tests executed.
+- Tests passed.
+- Tests failed.
+- Bugs fixed.
+- Remaining limitations.
+- Required environment variables.
+- Frontend startup command.
+- Backend startup command.
+- Production build command.
+- Deployment readiness status.
+
+---
+
+# FINAL INSTRUCTION
+
+Start by auditing my **existing NSAFEE repository**.
+
+Do not create a new project unnecessarily.
+
+Do not delete existing functionality.
+
+Do not use TypeScript.
+
+Convert the project completely to JavaScript.
+
+Choose the most suitable modern technologies and AI models based on actual compatibility, reliability, quality, cost, privacy and production requirements.
+
+Implement the complete NSAFEE system through the phases above.
+
+Make every module interconnected.
+
+Implement real backend functionality.
+
+Implement strict RBAC for ADMIN, FACULTY and STUDENT.
+
+Build a professional and consistent UI.
+
+Implement AI modules properly.
+
+Implement responsible AI proctoring.
+
+Run unit, integration, system and end-to-end testing.
+
+Fix all errors that can be fixed.
+
+Verify the complete application before declaring completion.
+
+**Your goal is not to create a demo, prototype, UI mockup or partially working project. Your goal is to transform the existing NSAFEE codebase into a fully functional, secure, integrated, tested and deployment-ready software system.**
+
+Begin with the complete repository audit and proceed through the implementation roadmap systematically. Do not stop at planning or documentation—actually implement the application.
